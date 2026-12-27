@@ -32,7 +32,7 @@
         <a href="reference.html">CLI &amp; Tuning</a>
       </nav>
       <div class="header-actions">
-        <a class="btn btn-outline-light btn-sm" href="https://github.com/metajar/spillway" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-outline-light btn-sm" href="https://github.com/henrynetworks/spillway" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-signal btn-sm" href="quickstart.html">Run in 60s</a>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
@@ -107,7 +107,7 @@
             <span>Shell: Zero-Dependency Demo Simulator</span>
             <button type="button" class="copy-btn" data-copy="#cmd-demo">Copy</button>
           </div>
-          <pre id="cmd-demo">git clone https://github.com/metajar/spillway.git
+          <pre id="cmd-demo">git clone https://github.com/henrynetworks/spillway.git
 cd spillway
 
 python3 -m webui \
@@ -544,7 +544,7 @@ pytest -v webui/tests</pre>
         </ul>
 
         <h2 id="upgrade">8. Upgrade to 1.0</h2>
-        <p>Make a <a href="https://github.com/metajar/spillway/blob/main/webui/README.md#backup-and-restore" target="_blank" rel="noopener">backup</a> and follow the steps under <a href="https://github.com/metajar/spillway/blob/main/webui/README.md#upgrade-and-rollback" target="_blank" rel="noopener">Upgrade and rollback</a>. An upgrade of the container interrupts traffic, and then traffic passes unfiltered for some seconds. Coming from a version before 1.0, these things change:</p>
+        <p>Make a <a href="https://github.com/henrynetworks/spillway/blob/main/webui/README.md#backup-and-restore" target="_blank" rel="noopener">backup</a> and follow the steps under <a href="https://github.com/henrynetworks/spillway/blob/main/webui/README.md#upgrade-and-rollback" target="_blank" rel="noopener">Upgrade and rollback</a>. An upgrade of the container interrupts traffic, and then traffic passes unfiltered for some seconds. Coming from a version before 1.0, these things change:</p>
         <ul>
           <li><strong>Switch each interface on once.</strong> Earlier versions did not save which interfaces are filtered. After the upgrade they pass traffic unfiltered, without an error, unless <code>interfaces.vpp</code> or VPP's startup script enables them. Switch them on under <strong>Datapath &amp; Scrub</strong>; 1.0 saves that.</li>
           <li><strong>Compose publishes the Web UI on <code>127.0.0.1:8080</code> only.</strong> To reach it from elsewhere, use a <a href="#tls-proxy">TLS proxy</a> or an SSH tunnel.</li>

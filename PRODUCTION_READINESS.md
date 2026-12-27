@@ -55,7 +55,7 @@ The integration tests build the plugin inside Docker. The Web UI tests use the G
 | Base, NIC and monitoring Compose files | Validated |
 | C style and Git whitespace | Passed |
 
-The Web UI, VPP, monitoring, supervisor, image and C style results are from the [CI run](https://github.com/metajar/spillway/actions/runs/51135354599) of `2639c53`, which includes the IPv6 parser fix and the `malformed-packets` template. The smoke suite also passed locally. The sanitizer checks ran locally on both VPP versions and include the new IPv6 packet tests. The isolated restart and Compose checks ran before the parser and template changes and were not repeated.
+The Web UI, VPP, monitoring, supervisor, image and C style results are from the [CI run](https://github.com/henrynetworks/spillway/actions/runs/51135354599) of `2639c53`, which includes the IPv6 parser fix and the `malformed-packets` template. The smoke suite also passed locally. The sanitizer checks ran locally on both VPP versions and include the new IPv6 packet tests. The isolated restart and Compose checks ran before the parser and template changes and were not repeated.
 
 Docker used its build cache. A clean build on independent infrastructure remains unverified. The capacity and first correctness runs used an all-in-one image built on 2026-12-17. The lab scrubber now runs an image with the IPv6 fix. The earlier image is kept there as `spillway-allinone:before-ipv6fix`.
 
