@@ -52,13 +52,13 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
 // 4. 60-Second Quickstart Mode Switcher
 const QS_MODES = {
   demo: {
-    cmd: "git clone https://github.com/metajar/spillway.git && cd spillway\npython3 -m webui --backend mock --demo --host 127.0.0.1 --user admin --password changeme",
+    cmd: "git clone https://github.com/henrynetworks/spillway.git && cd spillway\npython3 -m webui --backend mock --demo --host 127.0.0.1 --user admin --password changeme",
     note: "Zero VPP or DPDK install required — opens live simulator at <code>http://127.0.0.1:8080</code> with active counters, rules, VIPs, and Packet Lab. Without <code>--host 127.0.0.1</code> it is reachable from the network over plain HTTP, so put a TLS proxy in front.",
     linkHref: "docs/quickstart.html#demo-mode",
     linkLabel: "Full Demo Guide →",
   },
   docker: {
-    cmd: "git clone https://github.com/metajar/spillway.git && cd spillway\nFASTACL_UI_BACKEND=mock FASTACL_UI_PASS=replace-with-strong-password docker compose up --build",
+    cmd: "git clone https://github.com/henrynetworks/spillway.git && cd spillway\nFASTACL_UI_BACKEND=mock FASTACL_UI_PASS=replace-with-strong-password docker compose up --build",
     note: "Builds and runs the all-in-one container with <code>FD.io VPP</code> + <code>GoBGP v4.12.0</code> (TCP/179) + <code>Spillway Web UI</code> (port 8080). With <code>mock</code>, the Web UI uses the simulator. Leave it out for live VPP.",
     linkHref: "docs/quickstart.html#docker-compose",
     linkLabel: "Docker & GoBGP Setup →",
