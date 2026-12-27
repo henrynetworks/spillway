@@ -672,7 +672,9 @@ def test_webui_filters_an_interface_created_after_the_recovery(vpp_webui_checkin
     _kill_vpp(vpp)
     _wait_for(lambda: backend.recovery_required, "the Web UI noticed that VPP is gone")
     _restart_vpp(vpp)
-    _wait_for(lambda: not backend.recovery_required and server._interfaces_pending, "VPP was recovered")
+    # Not just the reconcile: /api/health answers 503 until the recovery thread is done.
+    _wait_for(lambda: not backend.recovery_required and server._interfaces_pending
+              and not server._recovering, "VPP was recovered")
     assert _http(base_url, "GET", "/api/health") == (200, {"ok": True, "unfiltered_interfaces": 1})
     st, res = _http(base_url, "GET", "/api/recovery", auth_header=auth)
     assert st == 200 and [(i["name"], i["enable"]) for i in res["interfaces"]] == [("pg0", True)]
